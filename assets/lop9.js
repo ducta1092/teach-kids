@@ -1,7 +1,7 @@
 // Shared by the semester and advanced grade 9 pages.
 (function gradeNine(){
 'use strict'
-const {course,tests}=JSON.parse(document.getElementById('exercise-data').textContent)
+const {course,tests,archive=[]}=JSON.parse(document.getElementById('exercise-data').textContent)
 // Save the pristine page before drawing a quiz. The downloaded HTML includes
 // this script, KaTeX and the question bank, but no student's work or history.
 const loader=document.currentScript
@@ -197,7 +197,68 @@ function figure(spec){
   let [dx,dy]=along(a),[ex,ey]=along(c)
   return line([[b[0]+dx,b[1]+dy],[b[0]+dx+ex,b[1]+dy+ey],[b[0]+ex,b[1]+ey]],green)
  }
- if(kind==='secant'){
+ // Construction data for the ten proof diagrams. All coordinates are in the same viewBox.
+ if(kind==='olympiad'){
+  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+  const at=(a,b,t=.5)=>[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]
+  const foot=(p,a,b)=>at(a,b,((p[0]-a[0])*(b[0]-a[0])+(p[1]-a[1])*(b[1]-a[1]))/dist(a,b)**2)
+  const O=[170,118],on=a=>polar(...O,90,a),ring=()=>circle(...O,90)
+  const mark=(pts,offset)=>Object.entries(pts).map(([c,p])=>{
+   const [dx,dy]=offset[c]||[0,-9]
+   return point(p)+label(c,p[0]+dx,p[1]+dy)
+  }).join('')
+  const aux=p=>line(p,gold,true),join=p=>line(p,green)
+  if(u===0){
+   const A=[155,46],B=[113,144],C=[281,144],H=[155,144],M=[92,144]
+   const P=foot(H,A,B),Q=foot(H,A,C),K=at(M,A,81/277)
+   g=circle(197,122,Math.hypot(84,22))+line([A,B,M,C,A])+join([A,H,P])+join([H,Q,M,A])+wedge(A,H,C,7)+wedge(A,P,H,6)+wedge(A,Q,H,6)
+   g+=mark({A,B,C,H,P,Q,M,K},{A:[3,-10],B:[0,18],C:[12,6],H:[0,18],P:[11,9],Q:[12,-4],M:[-12,9],K:[-9,-5]})
+  }else if(u===1){
+   const A=on(244),B=on(150),C=on(30),D=on(90)
+   const I=at(A,D,1-dist(B,D)/dist(A,D))
+   g=ring()+line([A,B,C,A])+join([B,I])+join([A,D])+aux([B,D,C])+mark({A,B,C,D,I},{B:[-12,7],C:[12,7],D:[0,18],I:[12,-1]})
+  }else if(u===2){
+   const A=on(150),B=on(270),C=on(30),D=on(111)
+   const K=at(A,C,dist(C,D)/dist(B,D))
+   g=ring()+line([A,B,C,D,A])+join([A,C])+join([B,D])+aux([B,K])
+   g+=mark({A,B,C,D,K},{A:[-12,7],C:[12,7],D:[-3,19],K:[-8,-6]})
+  }else if(u===3){
+   const A=on(248),B=on(151),C=on(14),D=on(68),M=at(B,C),H=at(D,M,2),N=at(A,H),E=foot(A,B,C)
+   g=ring()+line([A,B,C,A,D,B])+line([D,C])+join([B,H,C])+join([A,E])+aux([D,H])+aux([O,M,N])+wedge(A,E,C,7)
+   g+=mark({A,B,C,D,O,M,H,N,E},{B:[-13,7],C:[12,5],D:[8,15],O:[12,-5],M:[8,16],H:[-11,-4],N:[-11,5],E:[-9,18]})
+  }else if(u===4){
+   const A=[86,199],B=[254,199],P=[220.4,131.8],U=[86,31],V=[254,157],Z=[170,199]
+   g=path('M86 199A84 84 0 0 1 254 199Z',blue,pale)+line([A,U,V,B])+join([U,Z,V])+aux([Z,P])+wedge(U,P,Z,7)
+   g+=mark({A,B,P,U,V,O:Z},{A:[-10,17],B:[10,17],U:[-9,-7],V:[13,4],P:[5,-11],O:[0,20]})
+  }else if(u===5){
+   const A=[111,34],B=[279,34],C=[279,202],D=[111,202],M=[279,90],N=[195,202],P=[55,202]
+   g=line([A,B,C,P,A,D])+join([N,A,M,N])+wedge(A,D,P)+mark({A,B,C,D,M,N,P},{B:[8,-7],C:[9,17],D:[0,18],M:[14,6],N:[0,18],P:[-10,16]})
+  }else if(u===6){
+   const Z=[96,129],I=[226,129],T=[186,129],M=[186,69],A=[96+450/13,129-1080/13],B=[226+200/13,129-480/13]
+   g=circle(...Z,90)+circle(...I,40)+line([Z,I,B,A,Z])+join([Z,M,I])+join([M,T])+aux([A,T,B])+wedge(Z,T,M,6)
+   g+=mark({O:Z,I,A,B,T,M},{O:[-10,5],I:[10,6],T:[0,19],A:[2,-11],M:[1,-12],B:[10,-4]})
+  }else if(u===7){
+   const Z=[92,119],P=[204,119],A=polar(...Z,112,-60),B=polar(...Z,112,60),M=polar(...Z,112/Math.sqrt(3),-30),N=polar(...Z,112/Math.sqrt(3),30)
+   const X=polar(...Z,175,-30),Y=polar(...Z,175,30)
+   g=line([X,Z,Y])+aux([A,B])+aux([Z,P])+join([M,P,N,M])+mark({O:Z,P,A,B,M,N},{O:[-12,5],A:[-10,-5],B:[-10,14],P:[13,5],M:[-12,-3],N:[-12,12]})+names([['x',X[0]+8,X[1]],['y',Y[0]+8,Y[1]+7]])
+  }else if(u===8){
+   const A=[123,24],B=[46,206],C=[303,206],D=at(B,C,2/5),E=at(C,A,3/7),F=at(A,B,2/3),G=at(A,D,10/13)
+   g=line([A,B,C,A])+join([A,D])+join([B,E])+join([C,F])+aux([D,E])+mark({A,B,C,D,E,F,G},{B:[-8,17],C:[7,17],D:[0,17],E:[12,-4],F:[-12,2],G:[-10,-9]})
+  }else if(u===10){
+   const A=[82,118],B=[258,118],C=[145.36,33.52],H=[145.36,118],E=foot(H,A,C),F=foot(H,B,C)
+   g=circle(170,118,88)+line([A,B,C,A])+join([C,H])+join([E,H,F])+aux([E,F])+wedge(A,H,C,6)+wedge(A,C,B,6)
+   g+=mark({A,B,C,H,E,F},{A:[-14,6],B:[14,6],C:[-5,-9],H:[0,19],E:[-10,-5],F:[11,-4]})
+  }else if(u===11){
+   const A=[98,64],B=[242,64],C=[170,28],D=[170,208],M=[170,64]
+   g=ring()+line([C,A,B,C,D,A])+line([D,B])+wedge(C,M,A,7)+mark({A,B,C,D,M,O},{A:[-12,3],B:[12,3],D:[0,18],M:[11,16],O:[12,7]})
+  }else if(u===12){
+   const A=on(225),B=on(315),C=on(45),D=on(135)
+   g=ring()+path('M'+[A,B,C,D,A].join('L'),blue,'#fff')+join([A,C])+join([B,D])+wedge(A,O,B,8)+mark({A,B,C,D,O},{A:[-11,-5],B:[11,-5],D:[-11,12],C:[11,12],O:[0,21]})
+  }else{
+   const A=[54,54],B=[236,25],C=[285,175],D=[88,211]
+   g=line([A,B,C,D,A])+join([A,C])+aux([B,D])+mark({A,B,C,D},{A:[-9,-5],C:[11,8],D:[-5,17]})+names([['a',145,32],['b',272,94],['c',191,209],['d',58,143]])
+  }
+ }else if(kind==='secant'){
   const r=78,m=115,x=160,y=139,A=[x-r,y],B=[x+r,y],O=[x,y],M=[x-r,y-m]
   const C=[x+r*(m*m-r*r)/(m*m+r*r),y-2*m*r*r/(m*m+r*r)],H=[C[0],y],I=[(A[0]+C[0])/2,(y+C[1])/2],N=[H[0],I[1]]
   const t=m*m/(4*r*r+m*m),K=[A[0]+2*r*t,M[1]+m*t]
@@ -243,13 +304,42 @@ const display=q=>(q.math?'<div class="formula">'+fmt(q.math,true)+'</div>':'')+f
 
 const $=s=>document.querySelector(s)
 const app=$('#app'), popup=$('#popup'), key=course.key
+// Keep completed attempts tied to the paper the student saw.
+const legacy=i=>i>=tests.length
+const paper=i=>legacy(i)?archive[i-tests.length]:tests[i]
+const publicId=i=>legacy(i)?i-tests.length:i
+const archivedDrafts=()=>Object.keys(state.drafts).map(Number).filter(legacy)
+function archiveLinks(){
+ const ids=archivedDrafts()
+ if(!ids.length)return ''
+ return `<section class="old-practice"><h2>Bài đang làm ở phiên bản trước</h2>
+ <div class="tools">${ids.map(i=>btn('start','Tiếp tục '+title(i).toLowerCase(),false,`data-i="${i}"`)).join('')}</div></section>`
+}
+const focusAreas=['Đại số và cực trị','Hình học','Tổ hợp']
+function directory(){
+ if(!course.advanced)return ''
+ const ids=visible()
+ return `<details class="specialties"><summary>Ôn tự luận theo chuyên đề</summary>
+ <p>Chọn một câu để làm trước. Em có thể quay lại các phần còn lại của đề bất cứ lúc nào.</p>
+ <div class="topic-table">
+ <div class="topic-line topic-head"><b>Đề</b>${focusAreas.map((s,j)=>`<b>${j+19} · ${s}</b>`).join('')}</div>
+ ${ids.map(i=>`<div class="topic-line"><strong>${num(i)}</strong>${paper(i).items.slice(18).map((q,j)=>`<button data-act="topic" data-i="${i}" data-q="${j+18}" aria-label="${title(i)}, câu ${19+j}, ${q.topic}"><small>${19+j} · ${focusAreas[j]}</small>${escapeText(q.topic)}</button>`).join('')}</div>`).join('')}
+ </div></details>`
+}
+function sources(){
+ if(!course.references?.length)return ''
+ return `<details class="specialties sources"><summary>Nguồn tham khảo và cách biên soạn</summary>
+ <p>${course.advanced?'Các đề được biên soạn để luyện thi học kỳ lớp chuyên Toán. Mức Trung bình khó có nhiều câu dẫn dắt. Mức Khó yêu cầu tự tìm cách chứng minh, xét dấu bằng hoặc dựng ví dụ.':'Đề 01 phỏng theo đề cuối kỳ I của Hà Tĩnh. Những đề khác được biên soạn cho học sinh lớp 9 ôn tập theo học kỳ.'} Các liên kết sau giúp em tìm thêm bài tập cùng dạng.</p>
+ <ul>${course.references.map(([name,topic,url])=>`<li><a target="_blank" rel="noopener noreferrer" href="${escapeText(url)}">${escapeText(name)} ↗</a> · ${escapeText(topic)}</li>`).join('')}</ul></details>`
+}
+
 const filters=['Tất cả',...course.levels]
 const section=i=>i<tests.length/2?1:2
 const num=i=>String(i+1).padStart(2,'0')
-const title=i=>'Đề '+num(i)
-const term=i=>filters[section(i)]
+const title=i=>'Đề '+num(publicId(i))+(legacy(i)?' (bản cũ)':'')
+const term=i=>legacy(i)?(course.advanced?'Nâng cao':filters[section(publicId(i))]):filters[section(i)]
 const art=i=>{
- const id=course.advanced?i+20:i
+ const id=publicId(i)+(course.advanced?20:0)
  return `<span class="art" style="background:#${colors[id]}">${picture(id)}</span>`
 }
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -290,7 +380,7 @@ function rightShort(q,raw){
 }
 function breakdown(i,answers){
  const sum=[0,0,0]
- for(const [j,q] of tests[i].items.slice(0,18).entries()){
+ for(const [j,q] of paper(i).items.slice(0,18).entries()){
   const a=answers[j]
   if(q.options)sum[0]+=Number(String(q.correct)===a)
   else if(q.tf)q.tf.forEach((row,k)=>{sum[1]+=Number(a[k]===(row.correct?'T':'F'))})
@@ -303,26 +393,31 @@ function grade(i,answers){
  return (a+b+c*2)/4
 }
 
-const blank=()=>({drafts:{},history:[],filter:0})
+const blank=()=>({edition:2,drafts:{},history:[],filter:0})
 let state=blank(),canStore=true
 function valid(i,d){
  const a=d?.answers,p=d?.paper
- return Number.isInteger(i)&&i>=0&&i<tests.length&&Array.isArray(a)&&a.length===21&&a.every((x,k)=>typeof x==='string'&&(k<12?/^[0-3]?$/.test(x):k<14?/^(?:[TF-]{4})?$/.test(x):x.length<=(k<18?70:6000)))&&Array.isArray(p)&&p.length===21&&p.every(x=>typeof x==='boolean')
+ return Number.isInteger(i)&&i>=0&&i<tests.length+archive.length&&Array.isArray(a)&&a.length===21&&a.every((x,k)=>typeof x==='string'&&(k<12?/^[0-3]?$/.test(x):k<14?/^(?:[TF-]{4})?$/.test(x):x.length<=(k<18?70:6000)))&&Array.isArray(p)&&p.length===21&&p.every(x=>typeof x==='boolean')
 }
 function restore(){
 try{
  const data=JSON.parse(localStorage.getItem(key))
  if(data){
    state=blank()
-   for(const [i,d] of Object.entries(data.drafts||{})){
+   // Semester test 01 is unchanged. Only old attempts on replaced papers move.
+   const previous=i=>data.edition!==2&&Number.isInteger(i)&&i>=0&&i<archive.length&&(course.advanced||i!==0)?i+tests.length:i
+   for(const [id,d] of Object.entries(data.drafts||{})){
+    const i=previous(+id)
     if(valid(+i,d)&&Number.isInteger(d.k)&&d.k>=0&&d.k<21&&Number.isFinite(d.time))state.drafts[+i]=d
    }
-   state.history=(data.history||[]).filter(r=>valid(r.i,r)&&Number.isFinite(r.time))
+   state.history=(Array.isArray(data.history)?data.history:[]).filter(r=>r&&valid(r.i,r))
+    .map(r=>({...r,i:previous(r.i)})).filter(r=>valid(r.i,r)&&Number.isFinite(r.time))
    if([0,1,2].includes(data.filter))state.filter=data.filter
  }
 }catch{canStore=false}
 }
 restore()
+if(course.advanced&&location.hash==='#chuyen-toan')state.filter=2
 function save(){
  if(canStore){
   try{localStorage.setItem(key,JSON.stringify(state))}catch{canStore=false}
@@ -335,7 +430,7 @@ const latest=i=>state.history.find(r=>r.i===i)
 const results=i=>state.history.filter(r=>r.i===i)
 const score=r=>grade(r.i,r.answers)
 const stamp=r=>new Date(r.time).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'})
-const doneCount=()=>new Set(state.history.map(r=>r.i)).size
+const doneCount=()=>new Set(state.history.filter(r=>!legacy(r.i)).map(r=>r.i)).size
 const visible=()=>tests.map((_,i)=>i).filter(i=>state.filter===0||section(i)===state.filter)
 function suggestion(){
  const ids=visible()
@@ -377,7 +472,7 @@ function home(focus=true){
  <span class="progress-note">${icon('flag')}${doneCount()}/${tests.length} đề đã làm</span></div>
  <div class="tabs" role="group" aria-label="Lọc theo ${course.advanced?'độ khó':'học kỳ'}">
  ${filters.map((t,j)=>`<button data-act="filter" data-i="${j}" aria-pressed="${state.filter===j}">${t}</button>`).join('')}
- </div></div><div class="deck">${visible().map(tile).join('')}</div></section>`,focus)
+ </div></div>${directory()}${archivedDrafts().length?`<p class="note">Em còn bài đang làm ở bản trước. ${btn("history","Xem bài cũ")}</p>`:''}<div class="deck">${visible().map(tile).join('')}</div>${sources()}</section>`,focus)
 }
 function modal(heading,content,actions){
  popup.innerHTML=`<button class="close" aria-label="Đóng" data-act="close">${icon('close')}</button><h2 id="modal-title">${heading}</h2>${content}<div class="actions">${actions}</div>`
@@ -388,10 +483,10 @@ function openTest(i){
  const r=latest(i),all=results(i)
  modal(title(i)+' · '+term(i),`<p>Trắc nghiệm gần nhất <b>${pts(score(r))}/7</b></p><p class="note">${all.length} lần làm · Cao nhất ${pts(Math.max(...all.map(score)))}/7</p>`,btn('review','Xem bài','',`data-i="${state.history.indexOf(r)}"`)+btn('start','Làm lại',true,`data-i="${i}"`))
 }
-function start(i){
+function start(i,question=null){
  current=i
  const d=state.drafts[i]??={answers:Array(21).fill(''),paper:Array(21).fill(false),k:0,time:Date.now()}
- drawQuestion(d.k)
+ drawQuestion(question??d.k)
 }
 const symbols=['²','³','√','×','÷','−','±','⇒','⇔','≠','≤','≥','Δ','∠','∥','⟂','∽']
 const letter=n=>'ABCD'[n]
@@ -428,12 +523,12 @@ function drawQuestion(k){
  const i=current,d=state.drafts[i]
  if(!d||k<0||k>=21)return
  d.k=k;d.time=Date.now();save()
- const q=tests[i].items[k],g=group(k)
+ const q=paper(i).items[k],g=group(k)
  go('quiz',`<div class="narrow">
  <div class="task-top">${art(i)}<div><h1>${title(i)} · ${term(i)}</h1><p>${course.name}${isSample(i)?' · Theo đề tham khảo':''}</p></div>${btn('home','Về bộ đề')}</div>
  <section class="sheet"><div class="between qhead"><span>Câu ${k+1} / 21</span><span id="completed" aria-live="polite"></span></div>
  <nav class="partnav" aria-label="Chọn phần">${ranges.map(([start,end],j)=>`<button data-act="part" data-i="${j}" aria-pressed="${j===g}"><small>${start+1}–${end}</small>${names[j]}</button>`).join('')}</nav>
- <nav class="steps" aria-label="Chọn câu trong phần">${tests[i].items.map((_,j)=>`<button data-act="jump" data-i="${j}" ${group(j)===g?'':'hidden'} ${j===k?'aria-current="step"':''}>${j+1}</button>`).join('')}</nav>
+ <nav class="steps" aria-label="Chọn câu trong phần">${paper(i).items.map((_,j)=>`<button data-act="jump" data-i="${j}" ${group(j)===g?'':'hidden'} ${j===k?'aria-current="step"':''}>${j+1}</button>`).join('')}</nav>
  <div class="question"><div class="kind ${g===3?'free':''}">${q.topic}<span>·</span>${titlePart(k)}</div>
  ${showBody(q)}${answerBox(q,d,k)}</div>
  <div class="actions">${btn('prev','Câu trước',false,k===0?'disabled':'')}
@@ -528,7 +623,7 @@ function review(r,mode=0,keep=false){
  if(!r)return
  record=r
  const i=r.i,n=score(r),counts=breakdown(i,r.answers)
- const items=tests[i].items.map((q,j)=>mode&&group(j)!==mode-1?'':reviewCard(q,j,r)).join('')
+ const items=paper(i).items.map((q,j)=>mode&&group(j)!==mode-1?'':reviewCard(q,j,r)).join('')
  go('review',`<div class="narrow">
  <section class="result-box"><div class="result-label">${title(i)} · ${term(i)} · ${stamp(r)}</div><h1>Kết quả trắc nghiệm</h1>
  <div class="score">${pts(n)}/7</div>
@@ -558,7 +653,7 @@ function showHistory(){
  const items=state.history.map((r,index)=>`<button class="history-line" data-act="review" data-i="${index}">${art(r.i)}<span><strong>${title(r.i)} · ${term(r.i)}</strong><p>${stamp(r)}</p></span><span class="history-score">${pts(score(r))}/7</span><span class="badge">Xem bài</span></button>`).join('')
  go('history',`<div class="narrow"><div class="between"><h1 class="panel-title">Kết quả · ${course.name}</h1>${btn('home','Về bộ đề')}</div>
  <p class="note">${doneCount()}/${tests.length} đề đã làm · ${state.history.length} lần nộp bài · Trắc nghiệm tối đa 7 điểm</p>
- ${items||`<div class="empty">${logo}<h2>Chưa có bài đã nộp</h2><p>Nộp bài để xem kết quả và lời giải ở đây nhé!</p><div class="tools">${btn('home','Chọn đề',true)}</div></div>`}</div>`)
+ ${archiveLinks()}${items||`<div class="empty">${logo}<h2>Chưa có bài đã nộp</h2><p>Nộp bài để xem kết quả và lời giải ở đây nhé!</p><div class="tools">${btn('home','Chọn đề',true)}</div></div>`}</div>`)
 }
 
 document.addEventListener('click',e=>{
@@ -569,8 +664,13 @@ document.addEventListener('click',e=>{
   case 'home':home();break
   case 'help':help();break
   case 'close':popup.close();break
-  case 'filter':state.filter=i;save();home(false);$('.tabs [aria-pressed=true]').focus({preventScroll:true});break
+  case 'filter':
+   if(course.advanced&&location.hash==='#chuyen-toan'&&i!==2){
+    try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+   }
+   state.filter=i;save();home(false);$('.tabs [aria-pressed=true]').focus({preventScroll:true});break
   case 'history':showHistory();break
+  case 'topic':start(i,Number(b.dataset.q));break
   case 'test':openTest(i);break
   case 'start':start(i);break
   case 'part':{
