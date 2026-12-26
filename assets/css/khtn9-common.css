@@ -1,0 +1,230 @@
+/* Additional styles for KHTN 9 · Phần chung 4 điểm (Hà Tĩnh) */
+.common-hero{
+ background:linear-gradient(115deg,#e2f7f1 0%,#d7eefc 56%,#eef3ff 100%);
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.hero-actions .btn{margin:0}
+.btn.outline{background:#fff;color:var(--green);border:1.5px solid #9bd1c2}
+.btn.outline:hover{background:#effbf6}
+
+/* Navigation pill accent for Đáp án */
+#nav-answers.active{background:var(--pale);color:var(--green)}
+
+/* Sub-tabs on Home */
+.home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px;align-items:center}
+.home-tabs .tab-group{display:flex;flex-wrap:wrap;gap:6px;background:#eef5f4;padding:5px;border-radius:16px}
+.home-tabs .tab-btn{padding:9px 16px;border-radius:12px;font-weight:820;color:#3b5864;font-size:.96rem;transition:.15s}
+.home-tabs .tab-btn.active{background:#fff;color:var(--green);box-shadow:0 2px 8px rgba(17,64,76,.09)}
+.filter-pills{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.pill-btn{padding:7px 14px;border-radius:999px;background:#fff;border:1.5px solid #d2e4e0;color:#375563;font-weight:780;font-size:.9rem}
+.pill-btn.active{background:var(--green);border-color:var(--green);color:#fff}
+
+/* Level & Subject badges */
+.lvl-badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:900;letter-spacing:.03em;white-space:nowrap}
+.lvl-B{background:#dff4ff;color:#0e5c8a}
+.lvl-H{background:#fff1d6;color:#9a5200}
+.lvl-BH{background:#efe7ff;color:#5a339c}
+.subj-chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:7px;font-size:.78rem;font-weight:820}
+.subj-vatli{background:#e3f3ff;color:#12598a}
+.subj-hoahoc{background:#fff0e0;color:#9c4a08}
+.subj-sinhhoc{background:#e4f7e7;color:#176b3a}
+.subj-tonghop{background:#f0e9ff;color:#5b369c}
+
+/* Unit & Exam cards */
+.unit-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.exam-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.unit-card,.exam-card{
+ display:flex;flex-direction:column;gap:10px;text-align:left;background:#fff;
+ border:1.5px solid #d6e8e4;border-radius:20px;padding:16px 18px 14px;
+ box-shadow:0 3px 12px rgba(17,64,76,.04);transition:transform .14s,box-shadow .14s,border-color .14s;
+ cursor:pointer;
+}
+.unit-card:hover,.exam-card:hover{transform:translateY(-2px);border-color:#74c0aa;box-shadow:0 8px 20px rgba(8,121,96,.10)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.unit-num{display:inline-flex;align-items:center;gap:6px;font-weight:900;color:#123f51;font-size:1.05rem}
+.unit-num .num-pill{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;background:#e4f8ee;color:#087960;font-size:.94rem;font-weight:900}
+.unit-card h3,.exam-card h3{margin:0;font-size:1.06rem;line-height:1.38;color:#153b4a}
+.card-meta{font-size:.88rem;color:#506c77;line-height:1.4;font-weight:680}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid #e6f0ee;font-size:.87rem;font-weight:800}
+.stat-pass{color:#087960}
+.stat-retry{color:#b85314}
+.stat-draft{color:#1565a8}
+.stat-new{color:#5e7884;font-weight:700}
+
+/* Progress strip on Home */
+.progress-summary{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 8px;
+}
+.prog-box{background:#fff;border:1px solid #d5e7e3;border-radius:16px;padding:12px 15px;display:flex;flex-direction:column;gap:2px}
+.prog-box strong{font-size:1.35rem;color:#0b6f58;line-height:1.2}
+.prog-box span{font-size:.85rem;color:#536c77;font-weight:720}
+
+/* Khung Cần nhớ */
+.remember-box{
+ background:#f4fbf8;border:1.5px solid #b8e2d5;border-radius:16px;margin:0 auto 16px;
+ max-width:760px;overflow:hidden;text-align:left;
+}
+.remember-box summary{
+ cursor:pointer;padding:11px 16px;font-weight:880;color:#096b54;display:flex;
+ align-items:center;justify-content:space-between;gap:10px;list-style:none;
+}
+.remember-box summary::-webkit-details-marker{display:none}
+.remember-box summary small{font-weight:720;color:#476970;font-size:.85rem}
+.remember-box[open] summary{border-bottom:1px solid #cdeae0;background:#e8f7f1}
+.remember-list{margin:0;padding:12px 18px 14px 32px;display:grid;gap:7px;font-size:.97rem;line-height:1.58;color:#1d3e4a}
+
+/* Instant check toggle & live feedback */
+.practice-bar{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+ max-width:760px;margin:0 auto 12px;padding:8px 14px;background:#fff;border:1px solid #d8e8e5;border-radius:14px;font-size:.92rem;
+}
+.toggle-label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:780;color:#234653}
+.toggle-label input{width:18px;height:18px;accent-color:var(--green)}
+.instant-fb{
+ max-width:710px;margin:14px auto 0;padding:14px 16px;border-radius:14px;text-align:left;
+ border:1.5px solid #b7e3d4;background:#eefbf5;color:#17473c;line-height:1.6;font-size:.98rem;
+}
+.instant-fb.wrong{border-color:#f4c0b2;background:#fff4f0;color:#6e2813}
+.instant-fb strong.fb-head{display:block;margin-bottom:5px;font-size:1.02rem}
+
+/* Choice state colors during instant feedback */
+.choice.is-correct{border-color:#0b8a64!important;background:#e4f9f0!important;color:#06573f!important}
+.choice.is-wrong{border-color:#d85a3a!important;background:#fff1ed!important;color:#8e2a11!important}
+
+/* True/False items with [B]/[H] badges & instant feedback */
+.tf-lvl{display:inline-block;padding:1px 6px;border-radius:6px;font-size:.75rem;font-weight:900;margin-right:6px;vertical-align:1px}
+.tf-lvl-B{background:#dff4ff;color:#0e5c8a}
+.tf-lvl-H{background:#fff1d6;color:#9a5200}
+.tf-item-fb{margin-top:8px;padding:9px 12px;border-radius:10px;font-size:.93rem;line-height:1.55;background:#effaf5;color:#154a3d;border-left:3.5px solid #0b8a64}
+.tf-item-fb.wrong{background:#fff3ef;color:#742812;border-left-color:#d85a3a}
+.tfrow-wrap{display:flex;flex-direction:column;gap:0;background:#fff;border:1.5px solid #d9eae6;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.tfrow-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.tfrow-text{flex:1;font-size:1.03rem;line-height:1.55;color:#183a47;text-align:left}
+
+/* Timer warning */
+#clock.warn{color:#c9461a;font-weight:900}
+
+/* Compact tables inside figures */
+.compact-table{margin:12px auto;border-collapse:collapse;background:#fff;font-size:1rem}
+.compact-table th,.compact-table td{border:1.5px solid #a8cad8;padding:8px 18px;text-align:center}
+.compact-table th{background:#e4f3f9;color:#123f51}
+
+/* Steps wrap cleanly when 20-23 questions */
+.common-steps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px auto 14px;max-width:860px}
+.common-steps button{
+ min-width:38px;height:38px;padding:0 8px;border-radius:10px;border:1.5px solid #cce0dc;
+ background:#fff;color:#2e4f5c;font-weight:820;font-size:.93rem;
+}
+.common-steps button.done{background:#e4f7ef;border-color:#7bc7ad;color:#08664e}
+.common-steps button.ok{background:#d7f5e8;border-color:#0b8a64;color:#06573f}
+.common-steps button.bad{background:#ffeae4;border-color:#d85a3a;color:#992e14}
+.common-steps button.on{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 3px 10px rgba(8,121,96,.25)}
+
+/* Review remediation chips */
+.remedy-box{background:#fff8ec;border:1.5px solid #f4d29a;border-radius:16px;padding:14px 18px;margin:16px 0;text-align:left}
+.remedy-box h3{margin:0 0 8px;font-size:1.02rem;color:#8a4900}
+.remedy-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.remedy-chip{padding:7px 13px;border-radius:10px;background:#fff;border:1.5px solid #eab96f;color:#7a3e00;font-weight:820;font-size:.9rem}
+.remedy-chip:hover{background:#ffefcf}
+
+/* Dedicated Phần C: Đáp án & Giải thích kỹ */
+.ak-header{
+ background:linear-gradient(110deg,#e9f8f3,#e4f2fe);border-radius:22px;padding:22px 24px;
+ margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+}
+.ak-header h1{margin:0 0 4px;font-size:clamp(1.45rem,2.8vw,2rem);color:#123f51}
+.ak-header p{margin:0;color:#395866;font-weight:700;font-size:.98rem}
+.ak-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.ak-search{flex:1 1 240px;border:1.5px solid #c5ddd8;border-radius:12px;padding:10px 14px;font:inherit;background:#fff;color:#1a3c48}
+.ak-selector{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.ak-pill{padding:7px 12px;border-radius:10px;background:#fff;border:1.5px solid #cfe2de;color:#2c4d5b;font-weight:800;font-size:.88rem}
+.ak-pill.active{background:var(--green);border-color:var(--green);color:#fff}
+
+.ak-section{background:#fff;border:1.5px solid #d5e7e3;border-radius:20px;padding:20px 22px;margin-bottom:20px}
+.ak-sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1.5px solid #e4f0ee;margin-bottom:14px}
+.ak-sec-head h2{margin:0;font-size:1.25rem;color:#123f51}
+
+/* Quick Answer Key Table */
+.ak-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:7px;margin:12px 0 18px}
+.ak-cell{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:7px 4px;border-radius:11px;border:1.5px solid #cde4dd;background:#f4fbf8;
+ text-decoration:none;color:#123f51;transition:.12s;
+}
+.ak-cell:hover{background:#dff5ec;border-color:#0b8a64}
+.ak-cell small{font-size:.76rem;color:#526e79;font-weight:750}
+.ak-cell strong{font-size:1.05rem;color:#087960;font-weight:900}
+.ak-tf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;margin:12px 0 18px}
+.ak-tf-cell{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:8px 12px;border-radius:11px;border:1.5px solid #d4e6e2;background:#f7fcfb;
+ text-decoration:none;color:#153b4a;font-size:.88rem;font-weight:780;white-space:nowrap;
+}
+.ak-grid .ak-tf-cell{grid-column:1 / -1;justify-self:start;min-width:255px}
+.choice.picked{color:#05644d;background:#def8eb;border-color:var(--active,#0b8a64);box-shadow:0 3px 0 var(--green,#087960)}
+.choice.picked .letter{background:#147c63;color:#fff}
+.tfbuttons button.picked{border-color:#11795f;background:#11795f;color:#fff;box-shadow:0 2px 0 #0e5f4d}
+.tfbuttons button:last-child.picked{border-color:#405c96;background:#405c96;box-shadow:0 2px 0 #294577}
+.ak-tf-cell:hover{background:#e3f6ef;border-color:#0b8a64}
+.ak-tf-seq{display:inline-flex;gap:4px}
+.ak-dot-t{background:#d7f5e8;color:#07684b;padding:1px 6px;border-radius:6px;font-weight:900;font-size:.82rem}
+.ak-dot-f{background:#ffe9e3;color:#a53415;padding:1px 6px;border-radius:6px;font-weight:900;font-size:.82rem}
+
+/* Detailed Answer Item */
+.ak-item{border-top:1px solid #e4efed;padding:16px 0}
+.ak-item:first-of-type{border-top:none;padding-top:4px}
+.ak-qhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.ak-qnum{font-weight:900;color:#087960;font-size:1.03rem}
+.ak-stem{font-size:1.03rem;line-height:1.6;color:#143846;font-weight:720;margin:0 0 10px}
+.ak-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0 12px}
+.ak-opt{padding:8px 12px;border-radius:10px;border:1px solid #deebe8;background:#fafdfd;color:#2b4b57;font-size:.95rem;line-height:1.45}
+.ak-opt.right{border-color:#0b8a64;background:#e3f8ef;color:#05543c;font-weight:820}
+.ak-why{
+ background:#edf6ff;border-left:4px solid #2b7bc0;border-radius:0 12px 12px 0;
+ padding:11px 14px;color:#1c3f5e;font-size:.96rem;line-height:1.62;
+}
+.ak-why strong{color:#124d82}
+.ak-tf-list{display:grid;gap:9px;margin-top:8px}
+.ak-tf-row{border:1px solid #dceae7;border-radius:12px;padding:10px 13px;background:#fcfefe}
+.ak-tf-row-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px;line-height:1.55;font-size:.98rem;color:#173b49;font-weight:700}
+.ak-tf-badge{flex-shrink:0;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:900}
+.ak-tf-badge.t{background:#d7f5e8;color:#066648}
+.ak-tf-badge.f{background:#ffe8e2;color:#a33112}
+.ak-tf-why{font-size:.93rem;line-height:1.58;color:#29495e;background:#f2f8fd;padding:8px 11px;border-radius:8px}
+
+/* Matrix & Curriculum tables */
+.matrix-card{background:#fff;border:1.5px solid #d5e7e3;border-radius:20px;padding:20px 22px;margin-bottom:18px;text-align:left}
+.matrix-card h2{margin:0 0 10px;font-size:1.22rem;color:#123f51}
+.matrix-card p{color:#3c5866;line-height:1.6}
+.matrix-wrap{overflow-x:auto;margin:12px 0}
+.matrix-table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:600px}
+.matrix-table th,.matrix-table td{border:1px solid #c5dce3;padding:8px 10px;text-align:left;vertical-align:middle}
+.matrix-table th{background:#e6f4f8;color:#123f51;font-weight:850}
+.matrix-table td.num,.matrix-table th.num{text-align:center}
+.matrix-table tr.domain-row td{background:#eff9f4;font-weight:900;color:#0b6850}
+.matrix-table tr.total-row td{background:#e6f4f8;font-weight:900;color:#123f51}
+.jump-unit{padding:3px 9px;border-radius:8px;background:#e4f7ef;color:#07694f;font-weight:850;font-size:.84rem;border:1px solid #a8ddca}
+.jump-unit:hover{background:#087960;color:#fff}
+
+.usage-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.usage-step{background:#f5fbf9;border:1px solid #cce7de;border-radius:14px;padding:13px 15px;line-height:1.55;font-size:.94rem;color:#234653}
+.usage-step b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:var(--green);color:#fff;font-size:.86rem;margin-right:7px}
+
+/* Print overrides for Đáp án & Đề */
+@media(max-width:960px){
+ .unit-deck,.exam-deck{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .progress-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .usage-steps{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .unit-deck,.exam-deck{grid-template-columns:1fr}
+ .ak-opts{grid-template-columns:1fr}
+ .tfrow-top{flex-direction:column;align-items:stretch;gap:8px}
+ .ak-section,.matrix-card{padding:14px 13px}
+ .ak-header{padding:16px 15px}
+}
+@media print{
+ .ak-controls,.ak-selector,.home-tabs,.filter-pills,.hero-actions,.practice-bar,.remedy-box button,.jump-unit{display:none!important}
+ .ak-section,.ak-item,.ak-tf-row{break-inside:avoid}
+ .ak-section{border:none;padding:0;margin:0 0 14px}
+}
