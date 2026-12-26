@@ -516,13 +516,14 @@
     ${fmtFig(q.fig)}
     <div class="choices long">
      ${q.options.map((opt, oi) => {
+      const isPicked = chosen !== '' && Number(chosen) === oi
       let cCls = 'choice'
-      if (chosen !== '' && Number(chosen) === oi) cCls += ' picked'
+      if (isPicked) cCls += ' picked'
       if (showNow) {
        if (oi === q.correct) cCls += ' is-correct'
-       else if (Number(chosen) === oi) cCls += ' is-wrong'
+       else if (isPicked) cCls += ' is-wrong'
       }
-      return `<button class="${cCls}" aria-pressed="${picked ? 'true' : 'false'}" data-act="pick-mc" data-i="${oi}"><span class="letter">${LETTERS[oi]}</span><span>${fmt(opt)}</span></button>`
+      return `<button class="${cCls}" aria-pressed="${isPicked ? 'true' : 'false'}" data-act="pick-mc" data-i="${oi}"><span class="letter">${LETTERS[oi]}</span><span>${fmt(opt)}</span></button>`
      }).join('')}
     </div>
     ${showNow ? `<div class="instant-fb ${isRight ? '' : 'wrong'}">
