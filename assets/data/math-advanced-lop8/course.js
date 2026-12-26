@@ -1,0 +1,1 @@
+window.LOP8_DATA = { course: {"grade": 8, "advanced": true, "key": "vuontoan.grade8.advanced.2026.v1", "levels": ["Trung bình khó", "Khó"], "heading": "Toán nâng cao <span>lớp 8</span>", "name": "Toán nâng cao lớp 8", "help": "Chọn mức <b>Trung bình khó</b> hoặc <b>Khó</b>. Mỗi mức có 10 đề.", "download": "vuon-toan-nang-cao-lop-8.html"}, tests: [] };

@@ -1,13 +1,8 @@
 // Shared by the semester and advanced grade 9 pages.
 (function gradeNine(){
 'use strict'
-const {course,tests,archive=[]}=JSON.parse(document.getElementById('exercise-data').textContent)
-// Save the pristine page before drawing a quiz. The downloaded HTML includes
-// this script, KaTeX and the question bank, but no student's work or history.
-const loader=document.currentScript
-const offlinePage=loader.src?'<!doctype html>\n'+document.documentElement.outerHTML.replace(
- loader.outerHTML,()=>'<script>('+gradeNine.toString()+')()<\/script>'
-):''
+const {course,tests,archive=[]}=window.LOP9_DATA||JSON.parse(document.getElementById('exercise-data').textContent)
+const canExport=!!window.vuontoanCanExport
 // Small garden illustrations. Each test keeps its own picture.
 const colors=['ffe9e6','fff1ca','e7f4ff','f1e9ff','e2f7da','ffebf3','dff7f0','fff2d4','ffe9e4','f0f5d7','ffedd7','e6f8f8','eeeaff','e4f0ff','fae8f3','fcebdd','e1f3da','ffedf5','fff2d9','e5f4e3']
 const path=(d,fill,extra='')=>`<path d="${d}" fill="${fill}" ${extra}/>`
@@ -705,26 +700,18 @@ document.addEventListener('click',e=>{
   case 'finish':finish();break
   case 'review':review(state.history[i]);break
   case 'toggle':review(record,i,true);break
-  case 'download':downloadCourse();break
+  case 'download':downloadCourse(b);break
  }
 })
 
-function downloadCourse(){
- if(!offlinePage)return
- const url=URL.createObjectURL(new Blob([offlinePage],{type:'text/html;charset=utf-8'}))
- const a=document.createElement('a')
- a.href=url
- a.download=course.download
- document.body.append(a)
- a.click()
- a.remove()
- setTimeout(()=>URL.revokeObjectURL(url),60000)
+function downloadCourse(button){
+ if(window.vuontoanExportHTML)return window.vuontoanExportHTML(course.download,button)
 }
 $('#nav-home').insertAdjacentHTML('afterbegin',icon('grid'))
 $('#nav-history').insertAdjacentHTML('afterbegin',icon('award'))
 $('.help').innerHTML=icon('help')
 $('footer button').insertAdjacentHTML('afterbegin',icon('download'))
-if(!offlinePage){
+if(!canExport){
  $('footer button').remove()
  if(location.protocol==='file:'){
   document.querySelectorAll('.to-index').forEach(a=>a.href='https://ducta1092.github.io/teach-kids/')

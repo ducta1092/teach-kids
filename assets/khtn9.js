@@ -1,14 +1,9 @@
 // Offline-first grade 9 science practice. Only the student's own browser stores answers.
 (function science(){
 'use strict'
-const {tests,figures}=JSON.parse(document.getElementById('exercise-data').textContent)
+const {tests,figures}=window.KHTN9_DATA||JSON.parse(document.getElementById('exercise-data').textContent)
 const course={key:'vuontoan.khtn9.2026.v1',download:'40-de-HSG-KHTN-lop-9.html'}
-// Save the pristine page before drawing a quiz. The downloaded HTML includes
-// this script, KaTeX and the question bank, but no student's work or history.
-const loader=document.currentScript
-const offlinePage=loader.src?'<!doctype html>\n'+document.documentElement.outerHTML.replace(
- loader.outerHTML,()=>'<script>('+science.toString()+')()<\/script>'
-):''
+const canExport=!!window.vuontoanCanExport
 // Small garden illustrations. Each test keeps its own picture.
 const colors=['ffe9e6','fff1ca','e7f4ff','f1e9ff','e2f7da','ffebf3','dff7f0','fff2d4','ffe9e4','f0f5d7','ffedd7','e6f8f8','eeeaff','e4f0ff','fae8f3','fcebdd','e1f3da','ffedf5','fff2d9','e5f4e3']
 const path=(d,fill,extra='')=>`<path d="${d}" fill="${fill}" ${extra}/>`
@@ -483,27 +478,19 @@ document.addEventListener('click',ev=>{
    $('#mc-cards').innerHTML=tests[reviewed.i].mc.map((_,j)=>filtered&&right(reviewed,j)?'':mcCard(reviewed,j)).join('')||'<div class="review-card">Em đã trả lời đúng cả 24 câu.</div>'
    break
   }
-  case 'download':downloadCourse();break
+  case 'download':downloadCourse(b);break
   case 'print':printPaper();break
   case 'print-review':window.print();break
  }
 })
-function downloadCourse(){
- if(!offlinePage)return
- const url=URL.createObjectURL(new Blob([offlinePage],{type:'text/html;charset=utf-8'}))
- const a=document.createElement('a')
- a.href=url
- a.download=course.download
- document.body.append(a)
- a.click()
- a.remove()
- setTimeout(()=>URL.revokeObjectURL(url),60000)
+function downloadCourse(button){
+ if(window.vuontoanExportHTML)return window.vuontoanExportHTML(course.download,button)
 }
 $('#nav-home').insertAdjacentHTML('afterbegin',icon('grid'))
 $('#nav-history').insertAdjacentHTML('afterbegin',icon('award'))
 $('.help').innerHTML=icon('help')
 $('footer button').insertAdjacentHTML('afterbegin',icon('download'))
-if(!offlinePage){
+if(!canExport){
  $('footer button').remove()
  if(location.protocol==='file:'){
   document.querySelectorAll('.to-index').forEach(a=>a.href='https://ducta1092.github.io/teach-kids/')
